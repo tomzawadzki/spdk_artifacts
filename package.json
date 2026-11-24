@@ -1,0 +1,8 @@
+{
+  "name": "spdk-artifacts",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@slidev/cli": "53.1.0"
+  }
+}
