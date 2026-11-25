@@ -1,0 +1,222 @@
+/*
+ * The SPDK look, after spdk.io and the technical-diagrams viewer: Roboto and
+ * Roboto Mono, Bootstrap greys for text, rules and panels, and two accents
+ * from the SPDK logo. The blue is for links and emphasis, the green for what
+ * a change fixes or adds. The fonts come from the @fontsource packages.
+ */
+@font-face {
+  font-family: "Roboto";
+  font-weight: 400;
+  font-display: block;
+  src: url("@fontsource/roboto/files/roboto-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Roboto";
+  font-weight: 700;
+  font-display: block;
+  src: url("@fontsource/roboto/files/roboto-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Roboto Mono";
+  font-weight: 400;
+  font-display: block;
+  src: url("@fontsource/roboto-mono/files/roboto-mono-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Roboto Mono";
+  font-weight: 700;
+  font-display: block;
+  src: url("@fontsource/roboto-mono/files/roboto-mono-latin-700-normal.woff2") format("woff2");
+}
+
+:root {
+  --paper: #ffffff;
+  --ink: #212529;
+  --heading: #1a1a1a;
+  --muted: #5c636a;
+  --rule: #dee2e6;
+  --panel: #f0f2f5;
+  --brand: #2b497d;
+  --accent: #3f6b2a;
+  --slidev-theme-primary: #2b497d;
+}
+
+.slidev-layout {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Roboto", sans-serif;
+  font-size: 1.3rem;
+  line-height: 1.45;
+  padding: 1.7rem 2.6rem 2.6rem;
+}
+
+.slidev-layout h1 {
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--heading);
+  margin: 0 0 1rem -0.05em;
+  max-width: 52ch;
+}
+
+.slidev-layout h1 code {
+  font-size: 0.85em;
+  background: none;
+  padding: 0;
+}
+
+.slidev-layout h1 + p {
+  margin-top: -0.4rem;
+  margin-bottom: 1rem;
+}
+
+/* One text measure for every slide, so paragraphs, lists and tables share a right edge. */
+.slidev-layout p,
+.slidev-layout li {
+  max-width: 58ch;
+}
+
+.slidev-layout ul,
+.slidev-layout ol {
+  margin-top: 0.3rem;
+  padding-left: 1.3rem;
+}
+
+.slidev-layout li {
+  margin: 0.2rem 0;
+  line-height: 1.4;
+}
+
+.slidev-layout ol > li {
+  margin-top: 0.35rem;
+}
+
+.slidev-layout :where(:not(pre)) > code {
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.86em;
+  background: var(--panel);
+  color: var(--ink);
+  padding: 0.05em 0.3em;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.slidev-layout pre,
+.slidev-layout .slidev-code {
+  font-family: "Roboto Mono", monospace !important;
+  font-size: 0.88rem !important;
+  line-height: 1.5 !important;
+  border-radius: 4px;
+  tab-size: 2;
+}
+
+.slidev-layout .slidev-code-wrapper {
+  margin: 0.4rem 0;
+  max-width: 41.5rem;
+}
+
+.cols .slidev-code-wrapper {
+  max-width: none;
+}
+
+.slidev-layout table {
+  font-size: 1.08rem;
+  border-collapse: collapse;
+  width: auto;
+}
+
+.slidev-layout th {
+  font-weight: 700;
+  text-align: left;
+  border-bottom: 2px solid var(--ink);
+}
+
+.slidev-layout td,
+.slidev-layout th {
+  padding: 0.35rem 2.2rem 0.35rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.slidev-layout a {
+  color: var(--brand);
+}
+
+.slidev-layout .log {
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  background: var(--panel);
+  border-left: 4px solid var(--brand);
+  padding: 0.45rem 0.8rem;
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  max-width: none;
+}
+
+/* Sources and run links at the bottom of a slide. */
+.slidev-layout .src {
+  position: absolute;
+  left: 2.6rem;
+  right: 2.6rem;
+  bottom: 0.7rem;
+  margin: 0;
+  font-size: 0.6rem;
+  line-height: 1.35;
+  color: var(--muted);
+  max-width: none;
+}
+
+.src code {
+  font-size: 0.95em !important;
+  background: none !important;
+  padding: 0 !important;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 1.6rem;
+  align-items: start;
+}
+
+.cols li {
+  max-width: none;
+}
+
+/* A result with the change applied. Green is the colour of the fix throughout. */
+.slidev-layout .ok {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* The title slide: a large number or name, then the title. */
+.cover {
+  margin-top: 3.4rem;
+}
+
+.cover .big {
+  font-weight: 700;
+  font-size: 5.6rem;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--brand);
+  margin: 0 0 0.5rem -0.2rem;
+}
+
+.cover .big a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: none !important;
+}
+
+.slidev-layout .cover h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0.6rem;
+}
+
+.cover .lede {
+  font-size: 1.1rem;
+  color: var(--muted);
+}

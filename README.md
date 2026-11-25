@@ -13,6 +13,20 @@ npm ci
 npx slidev gerrit/my-deck/slides.md
 ```
 
+To use the SPDK theme, start `slides.md` with:
+
+```md
+---
+theme: ../../theme
+title: Deck title
+---
+```
+
+`<CommitHead>` from the theme heads a slide about one Gerrit change, for
+example `<CommitHead change="29808" :pos="4" :total="5" subject="..."
+stat="..." fix />`. Put components that only one deck uses in that deck's
+`components/` directory.
+
 To remove a deck, delete its directory.
 
 ## GitHub Pages
