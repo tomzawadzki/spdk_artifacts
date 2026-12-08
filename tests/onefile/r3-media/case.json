@@ -1,0 +1,11 @@
+{
+  "about": "Round 3: a fragment stays on the data: URL and a query goes, in an <img>, a <style> block, and a component (its <img> and a style attribute).",
+  "public": ["diagram.svg"],
+  "exit": 0,
+  "page": [
+    { "selector": "img[alt=detail]", "prop": "currentSrc", "match": "^data:image/svg\\+xml;base64,[^?#]*#detail$" },
+    { "selector": "#css-fixture", "style": "backgroundImage", "match": "^url\\(\"data:image/svg\\+xml;base64,[^?#\"]*#detail\"\\)$" },
+    { "selector": "img[alt=\"in component\"]", "prop": "currentSrc", "match": "^data:image/svg\\+xml;base64,[^?#]*$" },
+    { "selector": "#in-component", "style": "backgroundImage", "match": "^url\\(\"data:image/svg\\+xml;base64,[^?#\"]*#detail\"\\)$" }
+  ]
+}

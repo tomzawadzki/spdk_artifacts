@@ -1,0 +1,8 @@
+{
+  "about": "Pilot 1: CommitHead takes the patch set a slide is about, and its number links that patch set.",
+  "exit": 0,
+  "page": [
+    { "selector": ".ch a.num", "prop": "href", "match": "^https://review\\.spdk\\.io/c/spdk/spdk/\\+/12345/3$" },
+    { "selector": ".ch .pos", "prop": "textContent", "match": "^Patch 2 of 3, patch set 3fix$" }
+  ]
+}

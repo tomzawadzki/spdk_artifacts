@@ -1,0 +1,11 @@
+{
+  "about": "Text that a black and white print without backgrounds loses: white on a red box, white written as oklch() and as color(srgb ...), and dark text under a faded parent. A visually hidden label that is clipped away is not painted, so it is not reported. --strict fails.",
+  "args": ["--strict"],
+  "exit": 1,
+  "problems": [
+    "faint in print\tslide 1\tKeep Alive timeout: 1.0:1 on white without backgrounds",
+    "faint in print\tslide 1\tdropped in OKLCH: 1.0:1 on white without backgrounds",
+    "faint in print\tslide 1\tdropped in color(srgb): 1.0:1 on white without backgrounds",
+    "faint in print\tslide 1\tdark text, faded parent: 1.3:1 on white without backgrounds"
+  ]
+}

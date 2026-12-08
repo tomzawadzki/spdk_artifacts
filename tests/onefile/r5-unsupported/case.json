@@ -1,0 +1,6 @@
+{
+  "about": "Round 5: a style attribute names a file of a type the build does not put in.",
+  "public": ["diagram.svg"],
+  "exit": 1,
+  "error": "not in public/: /diagram.bmp"
+}

@@ -1,0 +1,5 @@
+{
+  "about": "Navigation that stops before the end: a component on slide 2 takes the right arrow key. check:site reports where it stopped.",
+  "exit": 1,
+  "problems": ["gerrit/stuck\tnavigation stopped at #/2; the next frame is slide 3 (frame 3 of 3)"]
+}

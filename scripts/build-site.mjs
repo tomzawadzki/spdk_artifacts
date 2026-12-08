@@ -1,18 +1,23 @@
-// Build each deck at <group>/<name>/slides.md into _site/<group>/<name>/ and
-// write _site/index.html with a link to each deck. Run `npm ci` first.
+// Build each deck at gerrit/<name>/slides.md or talks/[<event>/]<name>/slides.md into
+// _site/<group>/[<event>/]<name>/, and write _site/index.html with the tree of
+// every deck and an index.html in each directory above a deck with its part
+// of the tree.
+// Run `npm ci` first.
 //
 // The script reports a deck that fails to build and leaves it out. If every
 // deck fails, it exits with an error so the workflow does not deploy.
 
 import { execFileSync } from 'node:child_process'
-import { globSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, globSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname, '..')
 const site = join(root, '_site')
 
-// GitHub Pages leaves out directories that start with a dot.
-const decks = globSync('*/*/slides.md', { cwd: root })
+// Review decks are in gerrit/, talks in talks/. GitHub Pages leaves out
+// directories that start with a dot.
+const decks = globSync('{gerrit,talks}/{*,*/*}/slides.md', { cwd: root })
   .map(dirname)
   .filter((d) => !d.split('/').some((p) => /^[._]/.test(p) || p === 'node_modules'))
   .sort()
@@ -34,27 +39,82 @@ for (const deck of decks) {
   }
 }
 
-const html = (s) => s.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`)
-const items = built.map((d) => `    <li><a href="./${d.split('/').map(encodeURIComponent).join('/')}/">${html(d)}</a></li>`)
-writeFileSync(join(site, 'index.html'), `<!doctype html>
+// The indexes: _site/index.html is the tree of every deck, and each directory
+// above a deck (talks/, talks/devmeetup_26/) gets an index.html with its part
+// of the tree. They are made from the paths alone, so a new deck needs nothing
+// here. Links are relative, so the site works under any URL path. The colours
+// and fonts are the theme's (theme/styles/spdk.css); the fonts ship with the
+// site.
+const require = createRequire(import.meta.url)
+mkdirSync(join(site, 'fonts'), { recursive: true })
+for (const [font, weight] of [['roboto', 700], ['roboto-mono', 400]]) {
+  copyFileSync(require.resolve(`@fontsource/${font}/files/${font}-latin-${weight}-normal.woff2`),
+    join(site, 'fonts', `${font}-${weight}.woff2`))
+  copyFileSync(require.resolve(`@fontsource/${font}/LICENSE`), join(site, 'fonts', `${font}-LICENSE.txt`))
+}
+
+const html = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`)
+const href = (path) => path.split('/').map(encodeURIComponent).join('/') + '/'
+
+// A directory is a node with its directories and its decks, in name order.
+const tree = { path: '', dirs: new Map(), decks: [] }
+for (const deck of built) {
+  let node = tree
+  for (const part of deck.split('/').slice(0, -1)) {
+    if (!node.dirs.has(part))
+      node.dirs.set(part, { path: `${node.path}${part}/`, dirs: new Map(), decks: [] })
+    node = node.dirs.get(part)
+  }
+  node.decks.push(deck)
+}
+
+// The directories under a node, each with its own tree, then its decks.
+// `up` leads from the page to the top of the site.
+const list = (node, up) => `<ul>
+${[...node.dirs].map(([name, dir]) => `<li><a href="${up}${href(dir.path.slice(0, -1))}">${html(name)}/</a>
+${list(dir, up)}</li>`).join('\n')}
+${node.decks.map((d) => `<li><a href="${up}${href(d)}">${html(d.split('/').at(-1))}</a></li>`).join('\n')}
+</ul>`
+
+function page(node) {
+  const parts = node.path.split('/').slice(0, -1)
+  const up = '../'.repeat(parts.length)
+  // The heading is the path, each directory above this one a link to its index.
+  const heading = [`SPDK artifacts`, ...parts.map((p) => `${html(p)}/`)]
+    .map((name, i) => i < parts.length ? `<a href="${'../'.repeat(parts.length - i)}">${name}</a>` : name)
+  return `<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SPDK artifacts</title>
-  <style>
-    body { font: 16px/1.5 system-ui, sans-serif; color: #212529; max-width: 40rem; margin: 3rem auto; padding: 0 1.25rem; }
-    a { color: #2b497d; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${html(`SPDK artifacts ${node.path}`.trim())}</title>
+<style>
+@font-face { font-family: Roboto; font-weight: 700; src: url(${up}fonts/roboto-700.woff2); }
+@font-face { font-family: "Roboto Mono"; src: url(${up}fonts/roboto-mono-400.woff2); }
+body { font: 16px/1.6 Roboto, sans-serif; color: #212529; max-width: 46rem; margin: 3rem auto; padding: 0 1.5rem; }
+h1 { color: #2b497d; font-size: 2rem; letter-spacing: -0.01em; }
+a { color: #2b497d; text-decoration: none; }
+a:hover { text-decoration: underline; }
+ul { list-style: none; padding: 0; font-family: "Roboto Mono", monospace; }
+ul ul { margin: 0.2rem 0 0.8rem 0.45rem; padding-left: 1.1rem; border-left: 1px solid #dee2e6; }
+</style>
 </head>
 <body>
-  <h1>SPDK artifacts</h1>
-  <ul>
-${items.join('\n') || '    <li>No decks yet.</li>'}
-  </ul>
+<h1>${heading[0]}${parts.length ? ` › ${heading.slice(1).join('')}` : ''}</h1>
+${built.length ? list(node, up) : '<p>No decks yet.</p>'}
 </body>
 </html>
-`)
+`
+}
+
+// Every directory above a deck gets a page, unless it is a deck itself; the
+// top one is the site's index.
+function pages(node) {
+  if (!built.includes(node.path.slice(0, -1)))
+    writeFileSync(join(site, node.path, 'index.html'), page(node))
+  node.dirs.forEach(pages)
+}
+pages(tree)
 
 console.log(`built ${built.length} of ${decks.length} deck(s)`)
 if (decks.length > 0 && built.length === 0)

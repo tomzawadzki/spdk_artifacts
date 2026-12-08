@@ -1,0 +1,11 @@
+/*
+ * A talk is read from the back of a room: the text in the theme's drawings
+ * is 18 px, which `npm run check -- <deck> --strict` asks of a talk.
+ */
+:root {
+  --seq-text: 18px;
+  --seq-small: 18px;
+  --dw-text: 18px;
+  --dw-small: 18px;
+  --state-size: 18px;
+}

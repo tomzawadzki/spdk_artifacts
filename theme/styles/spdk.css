@@ -1,8 +1,9 @@
 /*
  * The SPDK look, after spdk.io and the technical-diagrams viewer: Roboto and
- * Roboto Mono, Bootstrap greys for text, rules and panels, and two accents
- * from the SPDK logo. The blue is for links and emphasis, the green for what
- * a change fixes or adds. The fonts come from the @fontsource packages.
+ * Roboto Mono, Bootstrap greys for text, rules and panels, the SPDK blue for
+ * titles, links and emphasis, and one accent colour with one meaning per
+ * deck. The fonts come from the @fontsource packages, so a deck needs no
+ * network access.
  */
 @font-face {
   font-family: "Roboto";
@@ -29,52 +30,103 @@
   src: url("@fontsource/roboto-mono/files/roboto-mono-latin-700-normal.woff2") format("woff2");
 }
 
+/*
+ * --brand is the SPDK blue: titles, links, the cover number, the current
+ * section. --accent is a darker tone of the logo green. A deck gives it one
+ * meaning: in a review deck it is "with the fix" (.ok), in a talk the colour
+ * of the thing the slide is about, such as its transport. --data, amber, is
+ * data and the memory it is in, in sequence diagrams only. Each colour has
+ * at least 5.9:1 contrast with white; the tints are for fills behind text.
+ */
 :root {
   --paper: #ffffff;
   --ink: #212529;
-  --heading: #1a1a1a;
   --muted: #5c636a;
+  --graphite: var(--muted);
   --rule: #dee2e6;
   --panel: #f0f2f5;
   --brand: #2b497d;
+  --brand-tint: #e6ecf5;
   --accent: #3f6b2a;
+  --accent-tint: #e9f0e3;
+  --accent-ink: #2f5220;
+  --data: #9a6700;
+  --data-tint: #fbf1dc;
+  --data-ink: #7a5200;
+  /* The transport colours as plain values, for a mark a legend names (a message arrow) in a
+     review deck, where --accent stays "with the fix". */
+  --tr-vfio-user: #3f6b2a;
+  --tr-tcp: #6a3d9a;
+  --tr-rdma: #0f6e79;
+  --font-sans: "Roboto", sans-serif;
+  --font-mono: "Roboto Mono", monospace;
   --slidev-theme-primary: #2b497d;
 }
+
+/*
+ * One colour per NVMe transport, on every slide about it, in a talk. An
+ * element of class tr-<transport> takes it as --accent, and so does a slide
+ * whose frontmatter says `variant: <transport>` (slide-top.vue draws the
+ * variant tabs with data-variant). A deck adds its own variants the same way
+ * in its style.css. A review deck uses neither: its --accent means "with the
+ * fix", and it takes var(--tr-<transport>) for a mark a legend names.
+ */
+.tr-vfio-user,
+.slidev-page:has(> .variant-tabs[data-variant="vfio-user"]) { --accent: #3f6b2a; --accent-tint: #e9f0e3; --accent-ink: #2f5220; }
+.tr-tcp,
+.slidev-page:has(> .variant-tabs[data-variant="tcp"]) { --accent: #6a3d9a; --accent-tint: #efe9f6; --accent-ink: #4e2b75; }
+.tr-rdma,
+.slidev-page:has(> .variant-tabs[data-variant="rdma"]) { --accent: #0f6e79; --accent-tint: #e1f0f1; --accent-ink: #0a4f57; }
 
 .slidev-layout {
   background: var(--paper);
   color: var(--ink);
-  font-family: "Roboto", sans-serif;
-  font-size: 1.3rem;
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
   line-height: 1.45;
-  padding: 1.7rem 2.6rem 2.6rem;
+  padding: 2.2rem 3rem 2.6rem;
 }
 
+/* A title is one line. A title that does not fit ends in an ellipsis, which `npm run check` reports. */
 .slidev-layout h1 {
-  font-weight: 700;
-  font-size: 2rem;
+  font-size: 1.6rem;
   line-height: 1.15;
+  font-weight: 700;
   letter-spacing: -0.01em;
-  color: var(--heading);
-  margin: 0 0 1rem -0.05em;
-  max-width: 52ch;
+  color: var(--brand);
+  margin: 0 0 0.9rem -0.03em;
+  max-width: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.slidev-layout h1 code {
-  font-size: 0.85em;
-  background: none;
-  padding: 0;
+/* The claim of the slide, in one line under a short title. */
+.slidev-layout h1 + p.kicker {
+  font-size: 1.05em;
+  color: var(--ink);
+  margin: -0.5rem 0 0.8rem;
+  max-width: none;
 }
 
-.slidev-layout h1 + p {
+/* Code in a kicker must not make its line taller than a kicker without code. */
+.slidev-layout h1 + p.kicker code { line-height: 1; }
+.slidev-layout .kicker code { font-size: max(14.5px, 0.85em); }
+
+/* A lead line under a title that is itself the claim. */
+.slidev-layout h1 + p:not(.kicker) {
   margin-top: -0.4rem;
   margin-bottom: 1rem;
 }
 
-/* One text measure for every slide, so paragraphs, lists and tables share a right edge. */
+/* Text runs to the slide's right edge, the same as the title and the kicker,
+   and the browser balances the last lines of a paragraph or list item so
+   none ends on a lone word. A deck that wants a narrower measure sets one
+   on its own class. */
 .slidev-layout p,
 .slidev-layout li {
-  max-width: 58ch;
+  max-width: none;
+  text-wrap: pretty;
 }
 
 .slidev-layout ul,
@@ -92,19 +144,22 @@
   margin-top: 0.35rem;
 }
 
-.slidev-layout :where(:not(pre)) > code {
-  font-family: "Roboto Mono", monospace;
-  font-size: 0.86em;
-  background: var(--panel);
+/* Inline code: the mono font, no box. The selector matches Slidev's own rule for inline code, so this one wins. */
+.slidev-layout :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   color: var(--ink);
-  padding: 0.05em 0.3em;
-  border-radius: 3px;
+  background: none;
+  padding: 0;
+  border-radius: 0;
   white-space: nowrap;
 }
 
 .slidev-layout pre,
 .slidev-layout .slidev-code {
-  font-family: "Roboto Mono", monospace !important;
+  font-family: var(--font-mono) !important;
   font-size: 0.88rem !important;
   line-height: 1.5 !important;
   border-radius: 4px;
@@ -120,32 +175,37 @@
   max-width: none;
 }
 
+/* Tables take the width of their content. */
 .slidev-layout table {
-  font-size: 1.08rem;
+  font-size: 0.92em;
   border-collapse: collapse;
   width: auto;
 }
 
-.slidev-layout th {
-  font-weight: 700;
+.slidev-layout th,
+.slidev-layout td {
+  border-bottom: 1px solid var(--rule);
+  padding: 0.35em 0.8em 0.35em 0;
   text-align: left;
-  border-bottom: 2px solid var(--ink);
+  vertical-align: top;
 }
 
-.slidev-layout td,
 .slidev-layout th {
-  padding: 0.35rem 2.2rem 0.35rem 0;
-  border-bottom: 1px solid var(--rule);
-  vertical-align: top;
+  font-weight: 700;
 }
 
 .slidev-layout a {
   color: var(--brand);
 }
 
+.slidev-page-num {
+  color: var(--muted);
+}
+
+/* Lines from a log. */
 .slidev-layout .log {
-  font-family: "Roboto Mono", monospace;
-  font-size: 0.84rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem; /* 14 px */
   line-height: 1.5;
   background: var(--panel);
   border-left: 4px solid var(--brand);
@@ -155,11 +215,16 @@
   max-width: none;
 }
 
-/* Sources and run links at the bottom of a slide. */
+/*
+ * The source line at the bottom of a slide: the logs, scripts, runs or
+ * functions the slide is based on. A caveat goes beside its claim, in body
+ * text. On a slide with a section track the source line sits above the
+ * track.
+ */
 .slidev-layout .src {
   position: absolute;
-  left: 2.6rem;
-  right: 2.6rem;
+  left: 3rem;
+  right: 3rem;
   bottom: 0.7rem;
   margin: 0;
   font-size: 0.6rem;
@@ -168,12 +233,15 @@
   max-width: none;
 }
 
-.src code {
-  font-size: 0.95em !important;
-  background: none !important;
-  padding: 0 !important;
+.slidev-page:has(> .section-track) .src {
+  bottom: 2rem;
 }
 
+.src code {
+  font-size: 0.95em !important;
+}
+
+/* Text on the left, code on the right. The fixed split keeps long code from moving it. */
 .cols {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -185,13 +253,20 @@
   max-width: none;
 }
 
-/* A result with the change applied. Green is the colour of the fix throughout. */
+/* A result with the change applied. */
 .slidev-layout .ok {
   color: var(--accent);
   font-weight: 700;
 }
 
-/* The title slide: a large number or name, then the title. */
+/* One sentence under a visual that says what it means. A p.so keeps the text measure. */
+.so { font-size: 1.15em; font-weight: 700; max-width: none; margin-top: 1.4rem; }
+.note { color: var(--muted); font-size: 0.85em; }
+.slidev-layout p.legend, .legend { color: var(--muted); font-size: 0.78em; max-width: none; margin-top: 0.4rem; }
+/* Code in a legend stays at 14 px. */
+.slidev-layout .legend code { font-size: 0.95em; }
+
+/* The title slide: a large number or name, the title, then a grey lead line. */
 .cover {
   margin-top: 3.4rem;
 }
@@ -203,6 +278,8 @@
   letter-spacing: -0.02em;
   color: var(--brand);
   margin: 0 0 0.5rem -0.2rem;
+  max-width: none;
+  text-wrap: balance;
 }
 
 .cover .big a {
@@ -213,10 +290,79 @@
 
 .slidev-layout .cover h1 {
   font-size: 2.2rem;
+  color: var(--ink);
   margin-bottom: 0.6rem;
 }
 
 .cover .lede {
   font-size: 1.1rem;
   color: var(--muted);
+}
+
+/*
+ * `class: middle` in a slide's frontmatter, or `defaults: { class: middle }`
+ * in the headmatter for every slide: the body is centred in the space under
+ * the title, so a short drawing does not leave the bottom half empty. Style
+ * blocks are not part of the body, and neither is a diagram or a drawing
+ * that places itself (.seq, .dw).
+ */
+.slidev-layout.default.middle { display: flex; flex-direction: column; }
+.slidev-layout.default.middle > * { flex-shrink: 0; }
+.slidev-layout.default.middle > h1 + *:not(.kicker),
+.slidev-layout.default.middle > h1 + .kicker + * { margin-top: auto !important; }
+.slidev-layout.default.middle > :nth-last-child(1 of :not(style, .seq, .dw, .src)) { margin-bottom: auto !important; padding-bottom: 0.4rem; }
+
+/*
+ * A diagram or a drawing has the same place on every slide, whatever the
+ * title above it: put SeqDiagram in an element of class seq and Drawing in
+ * one of class dw. The components set no position. A sequence diagram
+ * starts 4 px higher than a drawing, and it is 10 px taller.
+ */
+.dw { position: absolute; left: 48px; top: 112px; }
+.seq { position: absolute; left: 48px; top: 108px; }
+
+/*
+ * CompareTable is smaller than other tables and has less padding in its
+ * cells. The rules for tables above are more specific than its own.
+ */
+.slidev-layout .compare-table { font-size: var(--compare-size, 0.78em); }
+.slidev-layout .compare-table td { padding-top: 0.32em; padding-bottom: 0.32em; }
+.slidev-layout .compare-table td code { white-space: normal; word-break: break-word; font-size: 0.92em; }
+
+/*
+ * `transition: hold`, the default: the slide that leaves stays as it is
+ * while the next one fades in over it, so what the two have in common does
+ * not change at all. With the built-in fade both slides are half
+ * transparent at the midpoint, and everything they share gets lighter and
+ * darker again.
+ */
+.hold-enter-active { transition: opacity var(--slidev-transition-duration) ease; z-index: 1; }
+.hold-enter-from { opacity: 0; }
+/* Nothing changes on the slide that leaves. The duration keeps it until the next one is opaque. */
+.hold-leave-active { transition: opacity var(--slidev-transition-duration); }
+
+/*
+ * Click steps. An element with v-click="n" appears at click n and stays.
+ * Before its click it is transparent and keeps its space, so nothing moves
+ * when it appears. Two classes change what "before" looks like:
+ *   ghost     dimmed instead of hidden
+ *   restyle   shown as it is; the slide styles the state after the click
+ *             with :not(.slidev-vclick-hidden)
+ */
+.slidev-layout .slidev-vclick-target { transition: opacity 0.4s, color 0.4s, background-color 0.4s, border-color 0.4s; }
+.slidev-layout .slidev-vclick-hidden.ghost { opacity: 0.15 !important; }
+.slidev-layout .slidev-vclick-hidden.restyle { opacity: 1 !important; }
+
+/* With reduced motion, slides and click steps change at once, view transitions too. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0s !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

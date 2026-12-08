@@ -1,0 +1,6 @@
+{
+  "about": "Round 5: a style attribute names a missing file, url() single.",
+  "public": ["diagram.svg"],
+  "exit": 1,
+  "error": "not in public/: /missing.svg?v=42#detail"
+}

@@ -1,0 +1,6 @@
+{
+  "about": "A plain slide with a kicker, a table and a source line passes --strict.",
+  "args": ["--strict"],
+  "exit": 0,
+  "problems": []
+}

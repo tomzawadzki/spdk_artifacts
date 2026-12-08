@@ -1,0 +1,6 @@
+{
+  "about": "Pilot 1: short words at exactly 14 px measured 13.9 px, because the check divided by the rounded offsetWidth. They pass --strict.",
+  "args": ["--strict"],
+  "exit": 0,
+  "problems": []
+}

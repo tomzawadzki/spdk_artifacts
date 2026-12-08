@@ -1,0 +1,8 @@
+{
+  "about": "Round 2: a title cut off with an ellipsis, and SVG text past its <svg>.",
+  "exit": 1,
+  "problems": [
+    "cut off\tslide 1\tA title that is much too long to fit on one lin...",
+    "cut off\tslide 1\tbeyond the svg box"
+  ]
+}

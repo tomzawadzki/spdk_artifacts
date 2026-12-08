@@ -1,0 +1,5 @@
+{
+  "about": "A deck that fails to build is left out by the site build, which still succeeds; check:site reports it, and checks the deck that built.",
+  "exit": 1,
+  "problems": ["gerrit/broken\tdid not build: the site build left it out"]
+}

@@ -1,0 +1,5 @@
+{
+  "about": "A click that only the built deck has: the print view, served for development, shows one frame, and the published deck goes on to a second. check:site reports the press that went past the last frame.",
+  "exit": 1,
+  "problems": ["gerrit/extra\tnavigation went on past the last frame, slide 1, to #/1?clicks=1"]
+}

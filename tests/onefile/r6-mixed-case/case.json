@@ -1,0 +1,8 @@
+{
+  "about": "Round 6: url() in mixed case, UrL(, in a <style> block with no URL( in it.",
+  "public": ["diagram.svg"],
+  "exit": 0,
+  "page": [
+    { "selector": "#mixed", "style": "backgroundImage", "match": "^url\\(\"data:image/svg\\+xml;base64,[^?#\"]*#detail\"\\)$" }
+  ]
+}

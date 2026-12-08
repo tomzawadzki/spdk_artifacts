@@ -1,0 +1,5 @@
+{
+  "about": "Round 3: a style attribute in a component names a file that is not in public/.",
+  "exit": 1,
+  "error": "not in public/: /nope.png?x=1"
+}

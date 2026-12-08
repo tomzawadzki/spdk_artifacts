@@ -1,0 +1,9 @@
+{
+  "about": "The pattern that survives a black and white print without backgrounds: the failure label in dark text with a thick border, the legend's keys as SVG marks, filled for failed and open for passed. The newest step has a screen-only outline: it is in final/ and in the click frame where the step appears, and not in grey/. Passes --strict.",
+  "args": ["--strict"],
+  "exit": 0,
+  "problems": [],
+  "marks": [
+    { "color": "#1d5fa8", "in": ["final/001.png", "clicks/001-02.png"], "notIn": ["grey/001.png"] }
+  ]
+}

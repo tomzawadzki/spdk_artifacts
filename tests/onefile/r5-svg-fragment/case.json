@@ -1,0 +1,5 @@
+{
+  "about": "Round 5: url(#id) in a style attribute names an element of the page and stays.",
+  "exit": 0,
+  "page": [ { "selector": "#clipped", "style": "clipPath", "match": "^url\\(\"#crop\"\\)$" } ]
+}

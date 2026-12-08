@@ -1,0 +1,7 @@
+{
+  "about": "Pilot 1: a component class named fixed got UnoCSS position: fixed, and the rows stacked. The check reports it.",
+  "exit": 1,
+  "problems": [
+    "fixed\tslide 1\t<div class=\"row fixed\"> is position: fixed; a class named like a UnoCSS utility?"
+  ]
+}

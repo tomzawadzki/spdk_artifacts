@@ -1,0 +1,8 @@
+{
+  "about": "Round 5: an authored :style binding is code; the build leaves it alone.",
+  "exit": 0,
+  "page": [
+    { "selector": "#clipped", "style": "clipPath", "match": "^url\\(\"#crop\"\\)$" },
+    { "selector": "#clipped", "style": "opacity", "match": "^1$" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "about": "A label that really is under 14 px fails --strict: in HTML, in SVG, and in HTML made smaller by the scale property or by scaleY() alone.",
+  "args": ["--strict"],
+  "exit": 1,
+  "problems": [
+    "small text\tslide 1\t13 px: tiny",
+    "small text\tslide 1\t12 px: also tiny",
+    "small text\tslide 1\t10 px: scaled",
+    "small text\tslide 1\t8 px: squashed"
+  ]
+}

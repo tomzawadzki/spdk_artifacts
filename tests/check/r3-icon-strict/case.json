@@ -1,0 +1,6 @@
+{
+  "about": "Round 3: --strict does not report SVG shapes without text as small text.",
+  "args": ["--strict"],
+  "exit": 0,
+  "problems": []
+}

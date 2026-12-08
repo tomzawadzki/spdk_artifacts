@@ -1,0 +1,9 @@
+{
+  "about": "Round 5: URL() in upper case, in a style attribute and in a <style> block.",
+  "public": ["diagram.svg"],
+  "exit": 0,
+  "page": [
+    { "selector": "#attr", "style": "backgroundImage", "match": "^url\\(\"data:image/svg\\+xml;base64,[^?#\"]*#detail\"\\)$" },
+    { "selector": "#sheet", "style": "backgroundImage", "match": "^url\\(\"data:image/svg\\+xml;base64,[^?#\"]*#detail\"\\)$" }
+  ]
+}

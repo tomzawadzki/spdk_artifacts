@@ -1,0 +1,10 @@
+{
+  "about": "Round 1: an image off the slide, text clipped by its parent, text over the source line before click 1.",
+  "public": ["diagram.svg"],
+  "exit": 1,
+  "problems": [
+    "off the slide\tslide 1\t<img> A diagram",
+    "cut off\tslide 1\tClipped nested text",
+    "overlap\tslide 1, click 0\tThis overlaps the source before click 1 overlaps the source line"
+  ]
+}

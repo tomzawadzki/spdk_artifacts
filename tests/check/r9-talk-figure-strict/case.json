@@ -1,0 +1,10 @@
+{
+  "about": "In a talk, a deck with data/talk.ts, text in a figure (an SVG, or an element marked data-figure, such as a table) under 18 px fails --strict. Other text keeps the 14 px minimum.",
+  "args": ["--strict"],
+  "exit": 1,
+  "problems": [
+    "small text\tslide 1\t16 px, under 18 px in a figure of a talk: drawn label",
+    "small text\tslide 1\t17 px, under 18 px in a figure of a talk: boxed label",
+    "small text\tslide 1\t15.4 px, under 18 px in a figure of a talk: table cell"
+  ]
+}

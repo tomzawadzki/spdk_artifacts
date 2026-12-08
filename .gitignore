@@ -1,2 +1,5 @@
 node_modules/
 _site/
+_check/
+_onefile/
+_test/

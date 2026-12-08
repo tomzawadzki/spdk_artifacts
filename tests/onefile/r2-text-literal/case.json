@@ -1,0 +1,11 @@
+{
+  "about": "Rounds 2 and 3: slide text that looks like code the build handles stays as written.",
+  "public": ["diagram.svg"],
+  "exit": 0,
+  "page": [
+    { "selector": "#plain", "prop": "textContent", "match": "^The parser reads images:\\[a,b\\] today\\.$" },
+    { "selector": "#code1 code", "prop": "textContent", "match": "^images:\\[\"literal\"\\]$" },
+    { "selector": "#code2 code", "prop": "textContent", "match": "^background-image: url\\(/diagram\\.svg\\?v=42#detail\\)$" },
+    { "selector": "#code3 code", "prop": "textContent", "match": "^<img src=\"/diagram\\.svg\">$" }
+  ]
+}

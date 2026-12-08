@@ -1,0 +1,5 @@
+{
+  "about": "Round 1: an element marked data-stable that moves between two slides.",
+  "exit": 1,
+  "problems": ["moved\tslide 2\tdata-stable=\"test\" differs from slide 1 by 10.0 px"]
+}

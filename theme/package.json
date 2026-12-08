@@ -9,10 +9,12 @@
       "fonts": {
         "sans": "Roboto",
         "mono": "Roboto Mono",
+        "weights": "400,700",
+        "italic": false,
         "provider": "none"
       },
       "routerMode": "hash",
-      "transition": "fade"
+      "transition": "hold"
     }
   }
 }

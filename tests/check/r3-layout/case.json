@@ -1,0 +1,11 @@
+{
+  "about": "Round 3: clipping on one axis only, SVG shapes past their viewport, a nested <svg>, a stroke. x-only overflow with overflow-x: visible, text that fits, and shapes in defs are not reported.",
+  "exit": 1,
+  "problems": [
+    "cut off\tslide 1\tVertical clip",
+    "cut off\tslide 1\tHorizontal clip here",
+    "cut off\tslide 2\t<rect> in <svg> Outer clipping",
+    "cut off\tslide 2\t<rect> in <svg> Nested viewport",
+    "cut off\tslide 2\t<rect> in <svg> Clipped border"
+  ]
+}

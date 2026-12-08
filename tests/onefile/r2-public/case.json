@@ -1,0 +1,9 @@
+{
+  "about": "Round 2: an image from public/, also with a ?query, goes in as a data: URL; the query goes.",
+  "public": ["diagram.svg"],
+  "exit": 0,
+  "page": [
+    { "selector": "img[alt=plain]", "prop": "currentSrc", "match": "^data:image/svg\\+xml;base64,[^?#]*$" },
+    { "selector": "img[alt=query]", "prop": "currentSrc", "match": "^data:image/svg\\+xml;base64,[^?#]*$" }
+  ]
+}

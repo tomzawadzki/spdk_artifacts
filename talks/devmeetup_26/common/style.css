@@ -1,0 +1,9 @@
+:root {
+  --seq-text: 18px;
+  --seq-small: 18px;
+  --dw-text: 18px;
+  --dw-small: 18px;
+  --state-size: 18px;
+}
+
+.slidev-layout .cover h1 { white-space: normal; }

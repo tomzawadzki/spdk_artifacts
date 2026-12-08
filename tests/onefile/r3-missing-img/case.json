@@ -1,0 +1,5 @@
+{
+  "about": "Round 3: an <img> names a file that is not in public/; Vite fails.",
+  "exit": 1,
+  "error": "missing-r3.svg"
+}

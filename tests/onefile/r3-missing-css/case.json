@@ -1,0 +1,5 @@
+{
+  "about": "Round 3: a <style> block names a file that is not in public/.",
+  "exit": 1,
+  "error": "not in public/: /missing-r3.svg?v=42#detail"
+}

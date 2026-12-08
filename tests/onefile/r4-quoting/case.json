@@ -1,0 +1,10 @@
+{
+  "about": "Round 4: url() in a style attribute with no quotes, with single and with double quotes.",
+  "public": ["diagram.svg"],
+  "exit": 0,
+  "page": [
+    { "selector": "#unquoted", "style": "backgroundImage", "match": "^url\\(\"data:image/svg\\+xml;base64,[^?#\"]*#detail\"\\)$" },
+    { "selector": "#single-quote", "style": "backgroundImage", "match": "^url\\(\"data:image/svg\\+xml;base64,[^?#\"]*#detail\"\\)$" },
+    { "selector": "#double-quote", "style": "backgroundImage", "match": "^url\\(\"data:image/svg\\+xml;base64,[^?#\"]*#detail\"\\)$" }
+  ]
+}
