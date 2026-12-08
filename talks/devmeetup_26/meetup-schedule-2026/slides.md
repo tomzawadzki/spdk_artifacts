@@ -42,3 +42,5 @@ class: ''
   - Keep the notes, the summary and later discussion as comments on the topic's issue.
   - Attach your slides there after your presentation. They will be published on [spdk.io](https://spdk.io/) after the meetup.
 - Slack: **[spdk.io/community](https://spdk.io/community/#slack)**, channel **#devmeetup2026**, for communication during the meetup.
+
+- Wifi name: Conference password: Konferencja
