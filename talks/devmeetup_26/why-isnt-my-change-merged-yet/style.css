@@ -1,0 +1,4 @@
+@import "../common/style.css";
+
+.gcm-below { height: 124px; }
+.gcm-below.gcm-nokicker { height: 95.2px; }
