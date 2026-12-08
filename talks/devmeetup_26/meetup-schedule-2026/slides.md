@@ -15,9 +15,9 @@ defaults:
 |---|---|---|
 | 09:00 Welcome and introductions | 09:00 Agenda review | 09:00 Agenda review |
 | 09:30 State of the project | 09:30 Technical discussions | 09:30 Technical discussions |
-| 10:00 Building the agenda | | |
-| 10:30 *Coffee break* | 10:30 *Coffee break* | 10:30 *Coffee break* |
-| 10:50 Technical discussions | 10:50 Technical discussions | 10:50 Technical discussions |
+| 09:45 Building the agenda | | |
+| 10:00 *Coffee break* | 10:30 *Coffee break* | 10:30 *Coffee break* |
+| 10:30 Technical discussions | 10:50 Technical discussions | 10:50 Technical discussions |
 | 12:30 *Lunch* | 12:30 *Lunch* | 12:30 *Lunch* |
 | 13:30 Technical discussions | 13:30 Technical discussions | 13:30 Technical discussions |
 | 15:00 *Coffee break* | 15:00 *Coffee break* | 15:00 *Coffee break* |
