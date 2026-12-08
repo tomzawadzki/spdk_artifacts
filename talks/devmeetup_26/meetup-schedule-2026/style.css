@@ -1,0 +1,26 @@
+@import "../common/style.css";
+
+.slidev-layout .sch table { font-size: 17px; border-collapse: collapse; margin: 0; width: 100%; table-layout: fixed; }
+.slidev-layout .sch th,
+.slidev-layout .sch td { padding: 3px 8px; border: 1px solid var(--rule); line-height: 1.3; }
+.slidev-layout .sch td:empty { border-top-style: hidden; }
+.slidev-layout .sch .sch-t { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 0.15em; padding: 0 3px; border-radius: 3px; }
+.slidev-layout .sch td em { color: var(--muted); }
+
+@media screen {
+  .slidev-layout .sch td.now,
+  .slidev-layout .sch td.sch-more { --m: var(--brand); background: var(--brand-tint); }
+  .slidev-layout .sch td.now { box-shadow: inset 0 0 0 3px var(--m); }
+  .slidev-layout .sch td.now.sch-open { box-shadow: inset 3px 3px 0 var(--m), inset -3px 0 0 var(--m); }
+  .slidev-layout .sch td.sch-more { box-shadow: inset 3px 0 0 var(--m), inset -3px 0 0 var(--m); }
+  .slidev-layout .sch td.sch-more.sch-end { box-shadow: inset 3px -3px 0 var(--m), inset -3px 0 0 var(--m); }
+  .slidev-layout .sch td.now .sch-t { background: var(--brand); color: var(--paper); font-weight: 700; }
+  .slidev-layout .sch td.next { outline: 3px dashed var(--brand); outline-offset: -3px; }
+}
+
+.slidev-layout p.nownext { font-size: 22px; margin-top: 0.8rem; max-width: none; }
+.slidev-layout p.nownext b { color: var(--brand); }
+
+@media print {
+  .slidev-layout p.nownext { visibility: hidden; }
+}
