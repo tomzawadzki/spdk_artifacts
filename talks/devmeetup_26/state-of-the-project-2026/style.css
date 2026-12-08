@@ -1,0 +1,21 @@
+@import "../common/style.css";
+
+.slidev-layout p.sop-join { margin: 1rem 0 0; color: var(--brand); }
+.sop-join + ul { margin-top: 0.2rem; }
+
+.sop-stats { width: 100%; table-layout: fixed; }
+.sop-stats td:first-child, .sop-stats th:first-child { width: 25%; }
+.slidev-layout .sop-stats-other tr:first-child td { padding-top: 1.4rem; }
+
+.sop-topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin-top: 0.8rem; }
+.sop-topics > div { border-top: 5px solid var(--brand); padding-top: 0.6rem; }
+.slidev-layout .sop-topics p.sop-topics-h { margin: 0; font-weight: 700; color: var(--brand); }
+.slidev-layout .sop-topics ul { margin-top: 0.3rem; padding-left: 1.1rem; }
+.slidev-layout .sop-topics li { line-height: 1.35; margin-bottom: 0.35rem; }
+
+.slidev-layout.default.sop-rows { display: flex; flex-direction: column; }
+.slidev-layout.sop-rows > ul { flex: 1; display: flex; flex-direction: column; justify-content: center; margin: 1.4rem 0 3rem; padding-left: 0; list-style: none; }
+.slidev-layout.sop-rows > ul > li { flex: 1 1 0; max-height: 5.5rem; display: block; align-content: center; margin: 0; padding: 0.45rem 0 0.45rem 1.6rem; position: relative; border-top: 1px solid var(--rule); }
+.slidev-layout.sop-rows > ul > li:last-child { border-bottom: 1px solid var(--rule); }
+.slidev-layout.sop-rows > ul > li::before { content: ""; position: absolute; left: 0.2rem; top: calc(50% - 0.25rem); width: 0.5rem; height: 0.5rem; background: var(--brand); }
+.slidev-layout.sop-rows > ul > li strong { color: var(--brand); }
