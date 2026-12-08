@@ -64,28 +64,33 @@ part: 1
 ---
 part: 2
 figure:
-  caption: Groupings 1 to 8 of 11 in lib/, in file order. Each line is a dependency on a later grouping.
+  caption: The first 8 of 11 groupings in lib/, in file order, named here. Each
+    arrow breaks the rule.
   rows:
-    - { n: '1', text: 'log, env_ocf, rte_vhost' }
-    - { n: '2', key: env_dpdk, next: true }
-    - { n: '3', key: sock, key2: util, source: true, text: 'dma, vmd and 7 more' }
-    - { n: '4', key: thread, source: true, text: 'json, keyring and 4 more' }
-    - { n: '5', key: nvme, source: true, text: 'xlio' }
-    - { n: '6', key: blob, source: true, text: 'accel, jsonrpc, virtio' }
-    - { n: '7', text: 'rpc, lvol' }
-    - { n: '8', key: trace, target: true, text: 'net, notify' }
+    - { n: 'no deps', text: 'log, env_ocf, rte_vhost' }
+    - { n: 'env', key: env_dpdk, next: true }
+    - {
+        n: 'drivers',
+        key: sock,
+        key2: util,
+        source: true,
+        text: 'dma, vmd and 7 more'
+      }
+    - { n: 'core', key: thread, source: true, text: 'json, keyring and 4 more' }
+    - { n: 'nvme', key: nvme, source: true, text: 'xlio' }
+    - { n: 'storage', key: blob, source: true, text: 'accel, jsonrpc, virtio' }
+    - { n: 'rpc, lvol', text: 'rpc, lvol' }
+    - { n: 'trace', key: trace, target: true, text: 'net, notify' }
 ---
 
 # The rule today
 
-<p class="kicker">The layering rule is a comment in <code>mk/spdk.lib_deps.mk</code>. The file breaks it, and no check notices.</p>
+<p class="kicker">The dependency rule is a comment in <code>mk/spdk.lib_deps.mk</code>. The file breaks it, and no check notices.</p>
 
 <LayerBreaks v-bind="$frontmatter.figure" />
 
-- Each grouping "is independent from itself" and "depends only on libraries in the grouping above it". Without the JSON libraries and the lines under ifeq, 19 dependencies break that: 5 lines here, and 14 within their own grouping.
-- `check_so_deps` checks the symbols each library uses, not which dependencies are allowed.
 
-<p class="src">mk/spdk.lib_deps.mk lines 7 to 97 at spdk <a href="https://github.com/spdk/spdk/commit/cbc0971ed8">cbc0971ed8</a>; json, jsonrpc and rpc are the exception the comment names. test/make/check_so_deps.sh confirm_makefile_deps().</p>
+- `check_so_deps` checks symbols in CI builds, not which dependencies are allowed.
 
 ---
 part: 2
@@ -93,14 +98,15 @@ part: 2
 
 # What a check finds
 
-<p class="kicker">A trial checker found eight names in version scripts with no definition, and a dependency the file does not declare.</p>
+<p class="kicker">A trial checker found exports with no definition, one of them since 2018, and dependencies that no check reads.</p>
 
 | Finding | On master |
 |---|---|
-| A version script lists a function that no source defines | seven in `spdk_fsdev.map`, and `spdk_vhost_shutdown_cb` in `spdk_vhost.map` |
+| A version script lists a function that no source defines | `spdk_vhost_shutdown_cb`, still declared in `vhost.h`, has no definition since 2018. Seven in `spdk_fsdev.map` never had one. |
 | A subsystem dependency is missing from `DEPDIRS` | `event_vhost_blk` depends on the `bdev` subsystem and does not list `event_bdev` |
+| A denied dependency is declared | `DEPDIRS-nvme` adds `thread` when XLIO is on, and the common CI jobs never build XLIO |
 
-<p class="src">lib/fsdev/spdk_fsdev.map, lib/vhost/spdk_vhost.map, module/event/subsystems/vhost_blk/vhost_blk.c and mk/spdk.lib_deps.mk at spdk <a href="https://github.com/spdk/spdk/commit/cbc0971ed8">cbc0971ed8</a>.</p>
+<p class="src">lib/fsdev/spdk_fsdev.map, lib/vhost/spdk_vhost.map, module/event/subsystems/vhost_blk/vhost_blk.c and mk/spdk.lib_deps.mk at spdk <a href="https://github.com/spdk/spdk/commit/cbc0971ed8">cbc0971ed8</a>; <a href="https://github.com/spdk/spdk/commit/3fb4bc717b">3fb4bc717b</a> removed the vhost definition, <a href="https://github.com/spdk/spdk/commit/ec72419e60">ec72419e60</a> added the XLIO line; change <a href="https://review.spdk.io/c/spdk/spdk/+/29052">29052</a>, in review, drops the fsdev names.</p>
 
 ---
 part: 2
@@ -110,9 +116,9 @@ part: 2
 
 <p class="kicker">Should the rule become a file that CI checks?</p>
 
-- Ways to write it down: a file of layers that a script checks, a directory layout that shows the layers, or include checks in CI.
-- One trial: `mk/spdk.dep_policy` puts each library in a layer, lists the dependencies that are never allowed, and asks a reason for each exception.
-- An example rule: `sock` never depends on `thread`. The NVMe driver uses `sock` for TCP and must stay free of the SPDK framework. A commit removed that dependency, and nothing keeps it out.
+- Ways to write it down: a file that a script checks, a directory layout that shows which library may use which, or include checks in CI.
+- A proposal, `mk/spdk.dep_policy`, puts each library in a group. A library would use only its own group, and each exception would need a reason.
+- A `deny` line would forbid a dependency on a group. The NVMe driver would never reach `thread`, not even through `sock`, which it uses for TCP. A commit removed `sock`'s dependency on `thread`, and nothing keeps it out.
 
 <p class="src">spdk <a href="https://github.com/spdk/spdk/commit/c26da64fef">c26da64fef</a>; change <a href="https://review.spdk.io/c/spdk/spdk/+/29632">29632</a>, in review, checks the functions of a library against its version script.</p>
 

@@ -7,14 +7,14 @@ const props = defineProps<{
 }>()
 const mid = 'lb' + useId().replace(/[^a-zA-Z0-9]/g, '')
 const W = 884, top = 28, pitch = 29, bh = 25
-const kx = 170, kw = 130, k2x = 320, k2w = 110
+const kx = 230, kw = 130, k2x = 380, k2w = 110
 const H = top + props.rows.length * pitch
 const ry = (i: number) => top + i * pitch
 const cy = (i: number) => ry(i) + bh / 2
 const tx = (r: { key?: string, key2?: string }) => r.key2 ? k2x + k2w + 20 : r.key ? k2x : kx
 const target = computed(() => props.rows.findIndex(r => r.target))
 const sources = computed(() => props.rows.map((r, i) => r.source ? i : -1).filter(i => i >= 0))
-const lane = (k: number) => 90 + k * 20
+const lane = (k: number) => 150 + k * 20
 const paths = computed(() => sources.value.map((i, k) =>
   `M${kx},${cy(i)} H${lane(k)} V${cy(target.value)} H${kx - 2}`))
 const nexts = computed(() => props.rows.map((r, i) => r.next ? i : -1).filter(i => i >= 0)
@@ -32,7 +32,7 @@ const nexts = computed(() => props.rows.map((r, i) => r.next ? i : -1).filter(i 
       <path v-for="p in [...paths, ...nexts]" :key="p" :d="p" class="lb-arrow" :style="{ markerEnd: `url(#${mid})` }" />
 
       <g v-for="(r, i) in rows" :key="r.n">
-        <text x="66" :y="ry(i) + 19" text-anchor="end" class="fig-muted">{{ r.n }}</text>
+        <text x="120" :y="ry(i) + 19" text-anchor="end" class="fig-muted">{{ r.n }}</text>
         <template v-if="r.key">
           <rect :x="kx" :y="ry(i)" :width="kw" :height="bh" :class="r.target ? 'fig-focus' : 'fig-open'" />
           <text :x="kx + kw / 2" :y="ry(i) + 19" text-anchor="middle" class="lb-code" :class="{ 'fig-bold': r.target }">{{ r.key }}</text>
