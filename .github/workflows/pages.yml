@@ -22,7 +22,18 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
+          cache: npm
+      # The install script of playwright-chromium downloads Chromium, its
+      # headless shell and ffmpeg. slidev export uses only the headless shell,
+      # which the next steps restore from the cache or download.
       - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+      - run: npx playwright install --only-shell chromium
       - run: node scripts/build-site.mjs
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

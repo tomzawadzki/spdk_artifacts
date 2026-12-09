@@ -26,7 +26,8 @@ This repository holds the decks and the code that builds them.
 ## Setting up
 
 Install once at the top of the repository with Node.js 24
-(`.node-version`), and Playwright's Chromium for `npm run check`:
+(`.node-version`), and Playwright's Chromium, which `npm run check` and
+the PDFs of the site build use:
 
 ```sh
 npm ci
@@ -156,7 +157,12 @@ with screen media: its PDF has the screen look, the newest-step mark
 included. The print look is what Chromium applies when it prints with
 print media, as the check does for `grey/`: Slidev's export server, its
 print view (`/?print=true#print`), `page.emulateMedia({ media: 'print' })`
-and `page.pdf()` in Playwright (see `scripts/check-deck.mjs`).
+and `page.pdf()` in Playwright (see `scripts/check-deck.mjs`). The site
+makes its PDFs with `slidev export`, so each page looks like the slide in
+a browser at its last click. Two things that a deck turns off in a print
+or an export are missing from the PDF. One is the mark on the newest step
+of a component that draws its own steps (`theme/composables/useStep.ts`).
+The other is the clock of the meetup schedule.
 
 `--no-clicks` skips the click frames. `--out DIR`
 writes elsewhere. The directory then belongs to the check, which replaces
@@ -216,15 +222,21 @@ On each push to `main`, `.github/workflows/pages.yml` runs
 `scripts/build-site.mjs` and deploys `_site/` to
 <https://tomzawadzki.github.io/spdk_artifacts/>. A deck at
 `gerrit/issue_1234/slides.md` is published at `gerrit/issue_1234/`, and a
-talk at `talks/my-talk/`. The front page, `index.html`, is the tree of
-every deck, by directory. Each directory above a
+talk at `talks/my-talk/`. The PDF of a deck is next to its directory, at
+`gerrit/issue_1234.pdf` or `talks/my-talk.pdf`, with one page for each
+slide at its last click. The front page, `index.html`, is the tree of
+every deck, by directory, with a `[pdf]` link after each deck. Each directory above a
 deck (`gerrit/`, `talks/`, `talks/devmeetup_26/`) gets an index of its own
 with its part of the tree, and a directory's name in any tree links to it.
 The script reports decks that fail to build and
-publishes the others. If every deck fails, the workflow does not deploy.
+publishes the others. It publishes a deck whose export fails without a
+PDF or a `[pdf]` link. If every deck fails, the workflow does not deploy.
 Pages must deploy from GitHub Actions, set in Settings > Pages > Source.
 
-To build the site locally, run `node scripts/build-site.mjs`.
+To build the site locally, run `node scripts/build-site.mjs`. It builds
+one deck for each CPU at a time, then exports the PDFs one by one. To
+make the PDF of one deck, run
+`npx slidev export talks/my-talk/slides.md --output /tmp/my-talk.pdf`.
 
 Before publishing, commit the candidate and run
 
@@ -234,7 +246,8 @@ npm run check:site -- gerrit/issue_1234
 
 It builds the committed `HEAD` from a clean clone, as Pages does, and
 fails when a deck of the commit is missing from the build (the site build
-leaves out a deck that fails, and succeeds with the others). It serves the
+leaves out a deck that fails, and succeeds with the others), or when a
+deck has no PDF. It serves the
 site under `/spdk_artifacts/` and steps through the deck in Chromium with
 the right arrow key, and fails when a press does not reach the next slide
 or click of the deck's print view, the frames `npm run check` renders, or

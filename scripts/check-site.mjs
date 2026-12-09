@@ -8,7 +8,8 @@
 //    not in the clone: commit the candidate first (the script warns about them).
 // 2. Serves the built site at http://127.0.0.1:<port>/spdk_artifacts/, the path Pages uses.
 // 3. Checks that every deck of the commit (gerrit/*/slides.md, talks/[<event>/]*/slides.md) was built: the
-//    site build leaves out a deck that fails and still succeeds when others build.
+//    site build leaves out a deck that fails and still succeeds when others build. It also checks that
+//    each deck it built has a PDF at <deck>.pdf. The site build leaves the PDF out when the export fails.
 // 4. Opens each deck (the ones named, or every deck) in Chromium and steps through it with the
 //    right arrow key, frame by frame, from the first slide to the last click of the last slide.
 //    The frames to expect, every slide and click, come from Slidev's print view of the deck, as
@@ -73,7 +74,7 @@ if (!built.ok) {
 
 // 2. The site, under its prefix.
 const site = join(clean, '_site')
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.md': 'text/markdown', '.txt': 'text/plain' }
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.md': 'text/markdown', '.txt': 'text/plain', '.pdf': 'application/pdf' }
 const server = http.createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname)
   if (!path.startsWith(PREFIX)) {
@@ -105,6 +106,11 @@ const intended = built.ok
 const published = intended.filter(d => existsSync(join(site, d, 'index.html')))
 for (const d of intended.filter(d => !published.includes(d)))
   note(d, 'did not build: the site build left it out')
+for (const d of published) {
+  const pdf = join(site, `${d}.pdf`)
+  if (!existsSync(pdf) || readFileSync(pdf).subarray(0, 5).toString() !== '%PDF-')
+    note(d, `has no PDF: the site build left out ${d}.pdf`)
+}
 const decks = named.length ? named.map(d => d.replace(/\/$/, '')) : intended
 for (const d of decks.filter(d => !intended.includes(d)))
   note(d, 'is not a deck of this commit')
@@ -137,7 +143,7 @@ const frameName = f => `slide ${f.slide}${f.clicks ? `, click ${f.clicks}` : ''}
 // 4. Every deck, every slide and click.
 const shown = decks.filter(d => published.includes(d))
 if (shown.length) {
-  const { chromium } = await import('playwright')
+  const { chromium } = await import('playwright-chromium')
   const browser = await chromium.launch()
   for (const deck of shown) {
     const frames = await expectedFrames(browser, deck)

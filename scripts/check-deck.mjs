@@ -136,7 +136,7 @@ if (!opts['no-build']) {
 // 2. Rendering
 
 const { createServer, resolveOptions } = await import('@slidev/cli')
-const { chromium } = await import('playwright')
+const { chromium } = await import('playwright-chromium')
 
 const viteErrors = []
 const options = await resolveOptions({ entry }, 'export')

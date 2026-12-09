@@ -16,6 +16,6 @@
     "@slidev/cli": "53.1.0"
   },
   "devDependencies": {
-    "playwright": "1.65.0"
+    "playwright-chromium": "1.65.0"
   }
 }

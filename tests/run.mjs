@@ -82,7 +82,7 @@ const cases = kind => readdirSync(join(root, 'tests', kind)).sort()
   .filter(name => !only.length || only.some(o => `${kind}/${name}`.includes(o)))
 
 let browser
-const launch = async () => browser ??= await (await import('playwright')).chromium.launch()
+const launch = async () => browser ??= await (await import('playwright-chromium')).chromium.launch()
 
 // The pixels of a colour in one PNG, and how many of them are white in others.
 async function marks(spec, out) {
